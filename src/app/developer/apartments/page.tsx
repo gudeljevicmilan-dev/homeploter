@@ -34,7 +34,7 @@ export default function DeveloperApartmentsPage() {
       type: "ADD_APARTMENT",
       projectId: pid,
       unitNumber: unit.trim(),
-      type: aptType,
+      unitType: aptType,
       squareMeters: Number(sqm) || 0,
     });
     setUnit("");

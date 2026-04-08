@@ -28,7 +28,13 @@ export type Session = {
 type Action =
   | { type: "HYDRATE"; payload: AppData }
   | { type: "ADD_PROJECT"; name: string; location?: string }
-  | { type: "ADD_APARTMENT"; projectId: string; unitNumber: string; type: string; squareMeters: number }
+  | {
+      type: "ADD_APARTMENT";
+      projectId: string;
+      unitNumber: string;
+      unitType: string;
+      squareMeters: number;
+    }
   | {
       type: "ASSIGN_BUYER";
       apartmentId: string;
@@ -84,7 +90,7 @@ function reducer(state: AppData, action: Action): AppData {
         id: newId("apt"),
         projectId: action.projectId,
         unitNumber: action.unitNumber,
-        type: action.type,
+        type: action.unitType,
         squareMeters: action.squareMeters,
       };
       return { ...state, apartments: [...state.apartments, a] };
